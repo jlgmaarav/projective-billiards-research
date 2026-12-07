@@ -25,7 +25,7 @@
 monodromy, threshold phenomena, and explicit polytopes}
 \author{Jorge Lucas Gonz\'alez\thanks{Email: jorge.lucas.glez@gmail.com}\\
 \small Independent researcher}
-\date{August 2026}
+\date{December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -37,8 +37,8 @@ range.  We construct bounded rational polytopes with primitive open families of
 periodic trajectories in dimensions three through six, analyze the invariant
 quadrics and reflection groups of the examples, and reduce the threshold problem
 in projective three-space to an explicit irreducibility question.  We also isolate
-the determinantal equation behind the rank-three threshold argument and explain
-exactly why it becomes vacuous in vector rank four.
+the determinantal mechanism that proves the planar threshold and explain exactly
+why it becomes vacuous one dimension higher.
 \end{abstract}
 
 \noindent\textbf{Keywords.} Projective billiards; harmonic homologies; reflection
@@ -63,8 +63,9 @@ period at least four, are due to Fierobe \cite{fie-ex}, and Problem~1 of
 Fierobe's higher-dimensional non-existence theorem for triangular families and
 his subsequent analysis of caustics provide complementary background for the
 higher-dimensional setting \cite{fie-tri,fie-caustics}.
-The definitions and openness criterion are recalled below, and every construction
-and auxiliary result used in the higher-dimensional arguments is proved here.
+The planar results used for comparison are established in the companion paper on
+odd periods and period five.  The definitions and openness criterion are recalled
+below so that every higher-dimensional construction can be checked independently.
 For related projective factorisation results, including products of three harmonic
 homologies, see \cite{heidari-honari}.
 
@@ -216,7 +217,7 @@ $k=4,5,6$ as one law.
 Write $N=\dim\PGL_{n+1}=(n+1)^2-1$. A harmonic homology of $\mathbb{RP}^n$ is a pair
 $(L,O)$ with $LO\neq0$ modulo two scalings, so $\dim\mathrm{Inv}=2(n+1)-2=2n$.
 At a point where the corresponding Jacobian ranks are maximal and the indicated
-stabiliser is trivial, a direct dimension count gives:
+stabiliser is trivial, the same local count as in the planar dimension theorem of \cite{gonzalez-planar} gives:
 \[
   \dim V_k=2nk-N,\qquad
   \dim(\text{moduli})=2nk-2N=2n(k-n-2),\qquad
@@ -225,14 +226,17 @@ stabiliser is trivial, a direct dimension count gives:
 For the expected local value of $\dim S_k$: the space of quadrics of $\mathbb{RP}^n$ has dimension
 $\binom{n+2}2-1$, each mirror is one $n_i\in\mathbb{RP}^n$, and the closure
 condition is at most $\dim\mathrm{O}(Q)=n(n+1)/2$ conditions, so
-$\dim S_k=\bigl[\binom{n+2}2-1\bigr]+nk-\frac{n(n+1)}2=nk+n$.
+$\dim S_k=\bigl[\binom{n+2}2-1\bigr]+nk-\frac{n(n+1)}2=nk+n$. At $n=2$ these are
+$4k-8$, $4k-16$ and $2k+2$, as in the planar dimension theorem of \cite{gonzalez-planar}.
 
 \begin{proposition}[Trichotomy of the expected counts]\label{prop:trichotomy}
 Under the maximal-rank and stabiliser hypotheses just stated, the expected moduli
 dimension is $0$ if and only if $k=n+2$, and the expected dimensions of $S_k$ and
 $V_k$ agree if and only if $k=n+3$; for $k\ge n+4$, the expected dimension of
-$S_k$ is smaller. These are the rigid, threshold, and dimension-deficient regimes,
-respectively.
+$S_k$ is smaller. So the three regimes of
+the four-reflection theorem of \cite{gonzalez-planar}, the planar threshold theorem of \cite{gonzalez-planar} and
+the planar threshold corollary of \cite{gonzalez-planar}(ii) --- at $k=4,5$ and $k\ge6$ --- are the case $n=2$
+of the regimes $k=n+2$, $k=n+3$ and $k\ge n+4$.
 \end{proposition}
 
 \begin{proof}
@@ -243,8 +247,8 @@ inequality for larger $k$ follows since the left side grows twice as fast.
 \subsection{Where the counts are valid, and by how much they fail}
 
 The counts above are stated at points where the relevant Jacobian has maximal rank.
-That hypothesis is not automatic, and it fails at three of the examples of these
-notes. The following two statements say exactly when, and by exactly how much.
+That hypothesis is not automatic, and it fails at three of the examples in this paper.
+The following two statements say exactly when, and by exactly how much.
 
 Write $\Phi$ for the map sending a $k$-tuple of harmonic homologies to its product in
 $\PGL_m$, so that $V_k=\Phi^{-1}(\mathrm{id})$, and let $A_j=H_{k-1}\cdots H_{j+1}$
@@ -350,15 +354,16 @@ The complex local dimension is consequently exactly $32$.
 \end{proof}
 
 \begin{remark}[Which of our examples are which]\label{rem:whichblocks}
-Of the five higher-dimensional configurations certified in this paper, two are
-irreducible and three are not; the split is exactly the one predicted by
-Theorem~\ref{thm:bmstops}: the
+Of the seven configurations listed below (the planar pentagon of \cite{gonzalez-planar} together with the six polytopes certified in this paper), four are irreducible and three
+are not, and the split is exactly the one predicted by Theorem~\ref{thm:bmstops}: the
 reducible ones are precisely the words of $B_m$ with isolated coordinates.
 \[
 \begin{array}{lccc}
 \text{configuration} & s & \text{corank} & \text{counts valid?}\\\hline
+\text{planar pentagon }\cite{gonzalez-planar} & 1 & 0 & \text{yes}\\
 \mathbb{R}^3,\ k=6\text{ (Thm.~\ref{thm:rp3example})} & 1 & 0 & \text{yes}\\
 \mathbb{R}^3,\ k=6\text{ (Thm.~\ref{thm:rp3d4})} & 1 & 0 & \text{yes}\\
+\mathbb{R}^3,\ k=6\text{ (Thm.~\ref{thm:rp3d4b})} & 1 & 0 & \text{yes}\\
 \mathbb{R}^4,\ k=7\text{ (Thm.~\ref{thm:rp4b5})} & 2 & 1 & \text{no}\\
 \mathbb{R}^5,\ k=8\text{ (Thm.~\ref{thm:rp5b6})} & 3 & 2 & \text{no}\\
 \mathbb{R}^6,\ k=9\text{ (Thm.~\ref{thm:rp6b7})} & 4 & 3 & \text{no}
@@ -378,9 +383,9 @@ counts, and Proposition~\ref{prop:trichotomy} with them, at those points.
 
 \subsection{Parity: the obstruction reverses}
 
-When $n$ is even, $-I$ is a scalar in odd vector rank, so odd $k$ carries no
-determinant obstruction. In odd projective dimensions the parity restriction is
-different, as the theorem shows.
+In $\mathbb{RP}^2$ the whole point of the cyclic planar family of \cite{gonzalez-planar} was that $-I$ is
+trivial in $\PGL_3$, so odd $k$ carries no determinant obstruction. In odd
+dimensions the opposite happens.
 
 \begin{theorem}[Parity]\label{thm:parity}
 A harmonic homology of $\mathbb{RP}^n$ has a canonical lift
@@ -439,22 +444,8 @@ criterion says nothing about it.
 
 \subsection{The rigid end, in every dimension}
 
-The low-dimensional case needed in the argument is the following elementary fact.
-
-\begin{lemma}[Four reflections in dimension three]\label{lem:fourref}
-Let $R_0,R_1,R_2,R_3$ be orthogonal reflections of a positive definite
-three-dimensional space and suppose $R_0R_1R_2R_3$ is scalar. Then their normals
-span a subspace of dimension at most two.
-\end{lemma}
-
-\begin{proof}
-The product has determinant $+1$, so the scalar is $I$. Thus
-$R_0R_1=R_3R_2$. If this product is the identity, each pair consists of the same
-reflection and the four normals span at most a two-dimensional space. Otherwise
-the common product is a nonidentity rotation with a unique fixed axis. The axis
-of a product of two reflections is perpendicular to both normals, so all four
-normals lie in the perpendicular plane.
-\end{proof}
+The four-reflection theorem of \cite{gonzalez-planar} is the case $n=2$ of the
+following, and also its base case.
 
 \begin{theorem}[$k=n+2$ is always degenerate]\label{thm:rigidend}
 Let $Q$ be positive definite on $\mathbb{R}^{m}$, $m=n+1\ge3$, let
@@ -492,8 +483,8 @@ $n'\in V\cap W$, so $\dim(V\cap W)=1$ and the inequality above is an equality:
 $\dim V=3$.
 
 Now $R_0R_1R_2R'=I$ with $n_0,n_1,n_2,n'$ all in $V$, which is $3$-dimensional and
- on which $Q$ is definite; each of the four maps preserves $V$ and restricts to a
- reflection of it. By Lemma~\ref{lem:fourref} the four normals are coplanar, so
+on which $Q$ is definite; each of the four maps preserves $V$ and restricts to a
+reflection of it. By the four-reflection theorem of \cite{gonzalez-planar} the four normals are coplanar, so
 $\dim V\le2$ --- contradicting $\dim V=3$.
 
 Finally, if the normals span a proper subspace $U$ then every mirror contains
@@ -525,22 +516,23 @@ coefficients to vanish --- no appeal to signature anywhere. Moreover the relatio
 invariant under cyclic rotation of the mirrors, since rotating conjugates the
 product, so the split may be taken at any of the $k$ positions and it suffices that
 \emph{some} three cyclically consecutive normals span a nondegenerate $3$-space.
-Whether all $k$ rotations can fail simultaneously we do not determine. The billiard
-application below uses a positive definite $Q$, so these signature issues do not
-arise.
+Whether all $k$ rotations can fail simultaneously we do not determine; for the
+billiard application it does not arise, because by the constant-curvature rigidity theorem of \cite{gonzalez-planar} the only
+constant-curvature case that supports these billiards is the sphere, where $Q$ is
+definite.
 \end{remark}
 
 \begin{remark}
-Only the case $j=3$ of the splitting is used, and that is what reduces the argument
-to Lemma~\ref{lem:fourref}: three reflections have determinant $-1$, which
+Only the case $j=3$ of the splitting is used, and that is what makes the reduction
+land exactly on the four-reflection theorem of \cite{gonzalez-planar}: three reflections have determinant $-1$, which
 is what rules out $X=I$ and forces $\mathrm{Fix}(X)$ to be a genuine hyperplane. A
 split into two even halves would allow $X=I$ and prove nothing.
 \end{remark}
 
 \subsection{The threshold: what is proved, and what is not}
 
-At $k=n+3$ the expected dimensions coincide. The following explicit example
-illustrates the threshold case in dimension three.
+At $k=n+3$ the dimensions coincide, and the cheap half of
+the planar threshold corollary of \cite{gonzalez-planar} generalises at once.
 
 \begin{proposition}[$\mathbb{RP}^3$, $k=6$]\label{prop:rp3}
 There is an explicit configuration of six $Q$-reflections of $\mathbb{R}^4$ with
@@ -558,14 +550,15 @@ $\mathbb{Q}$, whose normals have rank $4$, at which
 \]
 these being the values on the component through the point. Consequently $S_6$
 contains the irreducible component of $V_6$ through that point: \textbf{every
-configuration in that component preserves a quadric}. The invariant form is
-nondegenerate on a nonempty open subset of this component, since it is positive
-definite at the displayed point.
+configuration in that component preserves a quadric}, and by the analogue of
+the nondegeneracy lemma of \cite{gonzalez-planar} a nondegenerate one as soon as the centres are in general
+enough position.
 \end{proposition}
 
 \begin{proof}
-The three Jacobian ranks and the rank of the linear system for the invariant quadric
-are computed over $\mathbb{Q}$ by Gaussian elimination at the displayed point:
+Exactly as in the planar dimension theorem of \cite{gonzalez-planar} and the planar threshold corollary of \cite{gonzalez-planar}(i), with the
+three Jacobian ranks and the rank of the linear system for the invariant quadric
+computed over $\mathbb{Q}$ by Gaussian elimination at the displayed point: the
 Jacobian of the $15$ equations has rank $15$, the infinitesimal stabiliser is
 spanned by $I$, the Jacobian in the $n_i$ directions has rank
 $6=\dim\mathrm{O}(Q)$, and the $24\times10$ system for $Q$ has rank $9$, so the
@@ -676,11 +669,13 @@ Finally, this example is not a kaleidoscope in disguise: its normals are rationa
 so each $\operatorname{tr}(R_aR_b)=2+2\cos\phi_{ab}$ is rational, and by Niven's theorem all
 fifteen values of $\cos\phi_{ab}$ fall outside $\{0,\pm\frac12,\pm1\}$. So every
 one of the fifteen pairs generates an infinite dihedral group and the mirror group
-is infinite.
+is infinite --- unlike the spherical member of the family, the cyclic family of \cite{gonzalez-planar} in the
+plane, which the planar companion identifies as five mirrors of $H_3$.
 \end{remark}
 
-The configuration is produced by a factorisation argument with the splitting
-$6=3+3$ and an elementary property of $\mathrm{O}(4)$:
+The configuration is produced by the analogue of
+the conic construction of \cite{gonzalez-planar}, which generalises with the splitting $6=3+3$
+because of an accident of $\mathrm{O}(4)$:
 
 \begin{lemma}\label{lem:o4}
 Every element of $\mathrm{O}(4)$ of determinant $-1$ has eigenvalue $1$, hence is a
@@ -692,28 +687,20 @@ In the block normal form the number of $(-1)$-blocks is odd, so $1$ or $3$; in b
 cases $4=2a+\#\{\pm1\text{ blocks}\}$ forces at least one $(+1)$-block.
 \end{proof}
 
-Choose rational normals $n_0,n_1,n_2$ and set
-$X=-(R_2R_1R_0)^{-1}\in\mathrm O(4)$, so $\det X=-1$. By Lemma~\ref{lem:o4},
-$X$ fixes a nonzero rational vector. Choose a rational $v$ with $Xv\ne v$ and put
-$u=Xv-v$. The reflection $R_u$ interchanges $v$ and $Xv$, so
-$Y=R_uX\in\mathrm{SO}(4)$ fixes $v$ and restricts to an element of
-$\mathrm{SO}(v^\perp)\cong\mathrm{SO}(3)$. If this restriction is not the
-identity, let $e$ span its fixed axis and choose a rational
-$a\in v^\perp\cap e^\perp$. The reflection $R_a$ fixes $e$ and reverses the
-orientation of $e^\perp$, so $R_aYR_a=Y^{-1}$. Put $R_b:=YR_a$. Then $R_b^2=I$,
-it fixes $e$, and its determinant on $v^\perp$ is $-1$, so its other eigenvalues
-are $+1$ and $-1$; hence $R_b$ is a reflection and $Y=R_bR_a$. If the restriction is
-the identity, choose any rational reflection $R_a$ of $v^\perp$ and put
-$R_b=R_a$. Thus $Y=R_bR_a$, and
-\[
-              R_uR_bR_aR_2R_1R_0=-I.
-\]
-All choices and operations are rational, giving the claimed construction.
+So one takes $n_0,n_1,n_2$ free, sets $X=-(R_2R_1R_0)^{-1}$, which has
+$\det X=-1$, picks $v$ with $Xv\neq v$ and $u=Xv-v$ so that $R_u$ swaps $v$ and
+$Xv$ and $Y=R_uX$ fixes $v$; then $Y|_{v^\perp}\in\mathrm{SO}(3)$ and one applies
+the conic construction of \cite{gonzalez-planar} itself to factor it, obtaining
+$R_uR_bR_aR_2R_1R_0=-I$. Every step is rational. The construction is thus recursive
+in the dimension.
 
 \subsection{The threshold reduces to irreducibility}
 
-The following dimension argument isolates the additional hypothesis needed to turn
-the threshold count into a theorem: irreducibility of the scalar-product locus.
+The proof of the planar threshold theorem of \cite{gonzalez-planar} for $n=2$ went through the grouping
+$2+2+1$, because at the time irreducibility of $V_5$ was unknown. It is now known
+(the irreducibility theorem of \cite{gonzalez-planar}), and in hindsight the grouping was not the essential
+thing: the period-five conic theorem of \cite{gonzalez-planar} derives $V_5=S_5$ from irreducibility and a
+dimension count alone. That argument is dimension-free.
 
 \begin{theorem}[The threshold reduces to irreducibility]\label{thm:reduction}
 Fix $n\ge2$ and $k=n+3$, and suppose there is a point of $V_k\subset\mathbb{RP}^n$
@@ -721,8 +708,8 @@ at which
 \begin{enumerate}[label=\textup{(\alph*)},nosep]
   \item the Jacobian of the $N=(n+1)^2-1$ scalar-product equations has rank $N$, so
         that the component through it has dimension $2nk-N$; and
-  \item the component of the locus $S_k$ of configurations preserving a nonzero
-        quadratic form through this point has dimension $nk+n$.
+  \item the two ranks in the analogue of the planar dimension theorem of \cite{gonzalez-planar} attain their bounds, so
+        that $\dim S_k=nk+n$ there.
 \end{enumerate}
 If $V_k$ is irreducible, then
 \[
@@ -739,9 +726,9 @@ subvariety of the irreducible $V_k$, and a closed subvariety of an irreducible
 variety of the same dimension is the whole variety.
 \end{proof}
 
-For $n=3$ the hypotheses (a) and (b) are the content of
-Proposition~\ref{prop:rp3}, certified in exact arithmetic at the displayed
-rational point. So:
+For $n=2$ this is the period-five conic theorem of \cite{gonzalez-planar}; for $n=3$ the hypotheses (a) and (b) are
+the content of Proposition~\ref{prop:rp3}, certified in exact arithmetic at the
+displayed rational point. So:
 
 \begin{corollary}\label{cor:rp3reduction}
 If $V_6\subset\mathbb{RP}^3$ is irreducible, then every configuration of six
@@ -757,8 +744,10 @@ central dimension $n+1$ and $k$ legs of dimension $1$.
 
 \subsection{Why the grouping argument could not have generalised}
 
-The pair grouping gives a useful dimension count, but it cannot by itself settle the
-threshold in higher dimensions. The pair lemma is as follows.
+It is also worth recording, since it was the natural thing to try, that the
+mechanism of the planar threshold theorem of \cite{gonzalez-planar} \emph{cannot} be made to work in higher
+dimensions --- not because it is hard, but because the numbers forbid it. First, the
+pair lemma does generalise, and cleanly.
 
 \begin{lemma}[Pair lemma in dimension $m$]\label{lem:pairgen}
 Let $H_0,H_1$ be harmonic homologies of $\mathbb{RP}^{m-1}$ with axes $L_0\neq L_1$
@@ -775,8 +764,8 @@ $1+\binom m2$.
 \end{lemma}
 
 \begin{proof}
-Both $H_i$ fix $L_0\cap L_1$ pointwise, hence so does $A$; and
-$H_0AH_0=A^{-1}$, so $H_0$ interchanges the $\lambda$- and
+Both $H_i$ fix $L_0\cap L_1$ pointwise, hence so does $A$; and $H_0AH_0=A^{-1}$ as
+in the pair-factorisation lemma of \cite{gonzalez-planar}, so $H_0$ interchanges the $\lambda$- and
 $\lambda^{-1}$-eigenlines and preserves the $1$-eigenspace. In a basis
 $(e_\lambda,e_{\lambda^{-1}},f_3,\dots,f_m)$ adapted to this, $\tau_A(Q)$ multiplies
 $Q_{ij}$ by $\lambda_i\lambda_j$, so $Q$ is $A$-invariant exactly when $Q_{ij}=0$
@@ -815,19 +804,22 @@ $\binom{m+1}2-1-\binom{m-1}2=2m-2$, and the rest is arithmetic.
 
 \begin{remark}
 At $m=3$ the tabulated deficit is $3$, but the grouping there is $2+2+1$, not
-$2+2$. The fifth homology is $-N^{-1}$, so the real requirement is that one pencil
+$2+2$: the planar reduction in \cite{gonzalez-planar} removes the fifth mirror altogether and the
+fifth homology is $-N^{-1}$, so the real requirement is that one pencil
 $\mathcal P_A$ meet the polarity condition for $N$, which is $m-1=2$ conditions on a
 $1$-parameter pencil: a shortfall of exactly $\mathbf1$. And the relation pays
 exactly one condition, namely $\det(B-I)=0$, which holds automatically because
 $B=H_3H_2$ is a product of two involutions. That coincidence --- one condition
-needed, one condition supplied --- is a special feature of $m=3$. For $m\ge4$ the shortfall is $9$ or more while the
+needed, one condition supplied --- is the whole of the planar threshold theorem of \cite{gonzalez-planar}, and
+it is an accident of $m=3$. For $m\ge4$ the shortfall is $9$ or more while the
 relation still supplies one condition. So the grouping argument does not merely
 resist generalisation: it cannot generalise. Theorem~\ref{thm:reduction} is the way
 through, and it needs irreducibility instead.
 \end{remark}
 
 \begin{remark}[What irreducibility of $V_6$ would take]\label{rem:v6irr}
-One can try a fibration over the first three factors. Split $6=3+3$: the relation reads
+The fibration that proved the irreducibility theorem of \cite{gonzalez-planar} has an analogue, and setting it up
+correctly is instructive. Split $6=3+3$: the relation reads
 $H_5H_4H_3=c(H_2H_1H_0)^{-1}=:X$, and $H_5X=H_4H_3$ must be a product of \emph{two}
 harmonic homologies, which by Lemma~\ref{lem:pairgen} means
 $\operatorname{rank}(H_5X-I)\le2$.
@@ -877,8 +869,9 @@ proof, and it is recorded as such.
 
 \subsection{A second example in $\mathbb{R}^3$, and the dichotomy repeats}
 
-The example of Theorem~\ref{thm:rp3example} is not a kaleidoscope. There is also
-one with data in $\{0,\pm1\}$, whose mirror group is finite.
+The example of Theorem~\ref{thm:rp3example} is not a kaleidoscope. There is also one
+that is, with data in $\{0,\pm1\}$, and it is the dimension-three analogue of the
+spherical member of the cyclic family of \cite{gonzalez-planar}.
 
 \begin{theorem}\label{thm:rp3d4}
 Let $Q=x_0^2+x_1^2+x_2^2+x_3^2$ and take the six mirrors with normals
@@ -910,9 +903,12 @@ strictly. Finiteness of the group is a breadth-first closure in $\PGL_4$, exact.
 \end{proof}
 
 \begin{remark}
-In dimension three these examples exhibit both behaviours: Theorem~\ref{thm:rp3d4}
-has a finite reflection group, while Theorem~\ref{thm:rp3example} has an infinite
-mirror group. The latter shows that the moduli space is not a list of symmetries.
+So in dimension three the dichotomy of the plane repeats exactly: one
+$6$-reflective example whose mirror group is a finite reflection group ---
+Theorem~\ref{thm:rp3d4}, with $D_4$ playing the role that $H_3$ plays for the
+pentagon in the kaleidoscopic discussion in \cite{gonzalez-planar} --- and one whose mirror group is infinite,
+Theorem~\ref{thm:rp3example}. As in the plane, it is the second that shows the moduli
+space is not a list of symmetries.
 
 A remark on how it was found, because it is a methodological point. A first sweep over
 the mirrors of $D_4$, $B_4$ and $F_4$ found nothing, because it fixed
@@ -999,7 +995,7 @@ Theorem~\ref{thm:open} gives an open set of $7$-periodic orbits.  Since the
 seven walls are distinct, the exhibited period is primitive.
 \end{proof}
 
-\begin{remark}[Reproducibility; calculation added by Codex, 8 August 2026]
+\begin{remark}[Reproducibility]
 Every equality and strict inequality in Theorem~\ref{thm:rp4b5} is checked over
 $\mathbb{Q}$ by \path{verificadores/reflectivo_rp4_b5.py}.  In particular,
 the theorem does not rely on the floating-point search that located the word.
@@ -1046,7 +1042,7 @@ relative to its wall; it returns exactly to $(p_0,u_0)$.  Theorem~\ref{thm:open}
 then supplies an open set of $8$-periodic trajectories.
 \end{proof}
 
-\begin{remark}[Reproducibility; calculation added by Codex, 8 August 2026]
+\begin{remark}[Reproducibility]
 The full list of affine inequalities, flight times and strict comparisons for
 Theorem~\ref{thm:rp5b6} is checked over $\mathbb{Q}$ by
 \path{verificadores/reflectivo_rp5_b6.py}.
@@ -1194,7 +1190,7 @@ zero entries here and six for Theorem~\ref{thm:rp3d4}.
 Its mirror group is all of $W(D_4)$, of order $192$, exactly as for
 Theorem~\ref{thm:rp3d4}. So this is a second kaleidoscope in $\mathbb{R}^3$ rather
 than a third kind of example, and like the symmetric pentagon of the plane it unfolds
-to a finite group and has \emph{every} orbit periodic. The example with infinite
+to a finite group and has \emph{every} non-singular orbit periodic. The example with infinite
 mirror group in $\mathbb{R}^3$ remains the one of Theorem~\ref{thm:rp3example}.
 Checked over $\mathbb{Q}$ by \path{verificadores/reflectivo_rp3_d4b.py}.
 \end{remark}
@@ -1317,32 +1313,13 @@ $21$ is known at the submersive examples by the independent differential
 calculation. Exceptional pair fibres and possible additional components
 must be controlled before promoting the regular reduction to a global one.
 
-Finally, a local parameterisation of harmonic homologies will be useful.
-
-\begin{lemma}[Rank-one chart for harmonic homologies]\label{lem:invchart}
-For a real vector space $V$ of dimension $m$, every projective harmonic homology
-has a lift
-\[
-             N=2w\tilde w/(\tilde w w)-I,
-\]
-where $w\in V$, $\tilde w\in V^*$ and $\tilde w w\ne0$. This identifies the
-space of such homologies with the open subset $\tilde w w\ne0$ of
-$\mathbb P(V)\times\mathbb P(V^*)$, which is irreducible of dimension
-$2m-2$.
-\end{lemma}
-
-\begin{proof}
-The displayed map fixes $w$ and acts by $-I$ on $\ker\tilde w$, so it represents
-a homology; changing its sign gives the usual involutive lift that fixes its
-axis. Conversely, the centre line and axis hyperplane of any harmonic homology
-give $w$ and $\ker\tilde w$, and their non-incidence is exactly $\tilde w w\ne0$.
-The parameter space is a nonempty open subset of a product of projective spaces.
-\end{proof}
+Finally, the step that was the crux for $n=2$ generalises exactly, which is a good
+sign for $\mathcal B_c$.
 
 \begin{proposition}[The determinantal locus is a $(1,1)$-hypersurface]\label{prop:11hyp}
 Let $Y\in\PGL_4$ with $\rk(Y-I)=3$, write $C=Y-I$, let $\kappa$ span $\ker C$ and
-$\ell$ span $\ker C^\top$. In the parameterisation of
-Lemma~\ref{lem:invchart}, the locus
+$\ell$ span $\ker C^\top$. In the chart $\mathrm{Inv}=\{(w,\tilde w)\}$ of
+the involution-chart lemma of \cite{gonzalez-planar}, the locus
 $\mathcal D_Y=\{H\in\mathrm{Inv}:\rk(HY-I)\le2\}$ is cut out by
 \[
   \textup{(i)}\ \ell w=0,\qquad
@@ -1352,7 +1329,8 @@ $\mathcal D_Y=\{H\in\mathrm{Inv}:\rk(HY-I)\le2\}$ is cut out by
 where $b(\tilde w)$ solves $b^\top C=\tilde wY$ and depends linearly on $\tilde w$.
 Conditions \textup{(i)} and \textup{(ii)} are linear, so $\mathcal D_Y$ is a
 \textbf{bidegree $(1,1)$ hypersurface in $\RP^2\times\RP^2$}, irreducible of
-dimension $3$ whenever its coefficient matrix has rank $\ge2$.
+dimension $3$ whenever its coefficient matrix has rank $\ge2$ --- the same criterion
+as in the involution-chart lemma of \cite{gonzalez-planar}.
 \end{proposition}
 
 \begin{proof}
@@ -1449,7 +1427,8 @@ $k=m+1$. It does not say the value $k=m+1$ is unattainable: centrally projective
 configurations, all of whose centres coincide, realise it, and by
 Proposition~\ref{prop:commoncentre} they preserve no nondegenerate conic at all. So
 at the rigid end the absence of an invariant conic is not a choice of construction:
-it is forced.
+it is forced. That is branch \textup{(3)} of the metric trichotomy of \cite{gonzalez-planar}, the same
+branch as Fierobe's Euclidean examples.
 \end{corollary}
 
 \begin{remark}[The metric table]\label{rem:metrictable}
@@ -1459,14 +1438,18 @@ Collecting, with $m=n+1$:
  k=m   & \text{metric with product }-I\text{, and then unique} &
  \text{Proposition~\ref{prop:kmunique}}\\
  k=m+1 & \text{never metric} & \text{Theorem~\ref{thm:rigidend}, Corollary~\ref{cor:rigidnotempty}}\\
- k=m+2 & \text{metric examples exist} & \text{Section~\ref{sec:higher}}\\
- k\ge m+3 & \text{not classified here} & \text{}
+ k=m+2 & \text{metric examples exist} & \text{the threshold; Section~\ref{sec:higher}}\\
+ k\ge m+3 & \text{metric examples exist, for every even }k-m
+        & \text{\cite{gonzalez-spectrum}}
 \end{array}
 \]
-The determinant condition for a metric configuration with product $-I$ is
-$k\equiv m\pmod 2$. Beyond the values proved in this paper, the existence of
-metric examples is left open here. The displayed finite computations are checked
-over $\mathbb{Q}$ by
+Metricity therefore fails at exactly one value of $k$ and returns immediately
+afterwards, and that failure is proved rather than observed. Note also that a metric
+configuration with product $-I$ forces $k\equiv m\pmod 2$, by taking determinants; so
+the candidates above the threshold have $k-m$ even, and the companion paper
+\cite{gonzalez-spectrum} realises all of them: for every rank $m\ge3$ and every
+$q\ge0$ there is a bounded metric example of period $m+2q$ with product $-I_m$.
+The last row of the table is therefore settled, not open. Checked over $\mathbb{Q}$ by
 \path{verificadores/simplex_ortogonal.py} and
 \path{verificadores/extremo_rigido_no_metrico.py}.
 \end{remark}
@@ -1478,7 +1461,7 @@ which is unavailable outside $B_m$ and $D_m$. The bound has a shorter and more
 general reason, and it explains where the number four comes from.
 
 \begin{lemma}[Four blocks at most]\label{lem:fourblocks}
-Let $\{r_1,\dots,r_m\}$ be an orthogonal set of roots of a simply-laced system,
+Let $\{r_1,\dots,r_m\}$ be an orthogonal set of $m$ roots in a simply-laced root system of rank $m$,
 normalised to $|r_i|^2=2$, and let $a$ be another root. Then
 $\sum_i\langle a,r_i\rangle^2=4$, and since the lattice is integral at most
 \textbf{four} of the products are nonzero.
@@ -1505,9 +1488,11 @@ and it is really a fact about $|r|^2=2$. Checked over $\mathbb{Z}$ by
 
 \subsection{The equation $\det(N-A)=0$, in any dimension --- and why it stops}
 
-In vector rank three, $\det(N-A)=0$ becomes $bw_2=cw_3$ in an eigenbasis of
-$A$, a bidegree $(1,1)$ equation with coefficient matrix of rank $2$. The general
-formula below shows why this condition becomes identically zero in vector rank four.
+The engine of the planar threshold theorem of \cite{gonzalez-planar} was that $\det(N-A)=0$ reads, in an
+eigenbasis of $A$, as $bw_2=cw_3$: a bidegree $(1,1)$ hypersurface, irreducible
+because its coefficient matrix has rank $2$. That looked like an accident of
+dimension three. It is not, and the general form also shows exactly why the argument
+does not continue.
 
 \begin{lemma}\label{lem:EA}
 Let $A\in\PGL_m$, $c=\pm1$, and $N=c\bigl(2w\tilde w/s-I\bigr)$ with $s=\tilde ww$.
@@ -1532,7 +1517,7 @@ For $m=3$ and $c=+1$ --- the case of $V_5$ --- with $A$ regular semisimple of
 eigenvalues $1,\lambda,\lambda^{-1}$, $C=I+A$ is invertible and in that eigenbasis
 $E_A$ is proportional to $\operatorname{diag}(0,1,-1)$, so $\tilde wE_Aw=0$ is
 $bw_2=cw_3$ and $\rk E_A=2$.  The involution-chart lemma of
-This recovers the rank-three equation directly.
+\cite{gonzalez-planar} is the special case.
 \end{corollary}
 
 \begin{proposition}[Why it stops at $m=4$]\label{prop:stops}
@@ -1569,37 +1554,28 @@ to have corank two, and adjugates of such matrices vanish.
 \section*{Reproducibility and computational disclosure}
 Every displayed rational polytope has an accompanying exact-arithmetic certificate
 for scalar monodromy, boundedness, genuine facets, strict first impacts, closure and
-primitivity. Floating-point exploration is not used in any proof. Research and manuscript development for all three papers used AI assistance from early
-July through late August 2026 (approximate). The models used were OpenAI's GPT-6 Astra,
-GPT-5.6 Sol, and GPT-5.6 Luna, and Anthropic's Fable 5 and Opus 5, accessed through
-ChatGPT Work, ChatGPT Codex, and Claude Code. No API was used. The assistance supported
-research, manuscript drafting, development and checking of verification scripts, and revision.
-Jorge Lucas Gonz\'alez reviewed the manuscripts and assumes full responsibility; no AI
-system is an author.
+primitivity. Floating-point exploration is not used in any proof. Research and
+manuscript development used primarily AI assistance: OpenAI chat models Sol and
+Luna 5.6 and Anthropic Claude models Fable and Opus 5 supported literature,
+drafting, checks, code, and revision. Jorge Lucas Gonz\'alez reviewed the
+mathematics and assumes full responsibility; no AI system is an author.
 \section*{Conclusion}
 The paper establishes the parity obstruction, the general rank lower bound,
 and a collection of exact higher-dimensional polytope constructions.  It also
 separates the proved threshold statements from the irreducibility problem that
 remains open in projective three-space.  The examples and their exact
 certificates are therefore reusable independently of that unresolved step.
-\par\medskip
-\noindent\textbf{Competing interests:} The author declares none.
-\par\medskip
 \begin{thebibliography}{99}
+\bibitem{tab} S.~Tabachnikov, \emph{Introducing projective billiards},
+Ergodic Theory Dynam. Systems \textbf{17} (1997), 957--976,
+\href{https://doi.org/10.1017/S0143385797086239}{doi:10.1017/S0143385797086239}.
+\bibitem{fie-ex} C.~Fierobe, \emph{Examples of projective billiards with open
+sets of periodic orbits}, Discrete Contin. Dyn. Syst. \textbf{44} (2024),
+3287--3301, \href{https://doi.org/10.3934/dcds.2024059}{doi:10.3934/dcds.2024059}.
 \bibitem{opb} M.~Bialy, C.~Fierobe, A.~Glutsyuk, M.~Levi, M.~Plakhov and
 S.~Tabachnikov, \emph{Open Problems on Billiards and Geometric Optics},
 Arnold Math. J. \textbf{8}(3--4) (2022), 411--422,
 \href{https://doi.org/10.1007/s40598-022-00198-y}{doi:10.1007/s40598-022-00198-y}.
-\bibitem{bknz} V.~Blumen, K.~Y.~Kim, J.~Nance and V.~Zharnitsky,
-\emph{Three-period orbits in billiards on the surfaces of constant curvature},
-Int. Math. Res. Not. (2012), 5014--5024,
-\href{https://doi.org/10.1093/imrn/rnr228}{doi:10.1093/imrn/rnr228}.
-\bibitem{cb-icm} W.~Crawley-Boevey, \emph{Quiver algebras, weighted projective
-lines, and the Deligne--Simpson problem}, Proc. ICM Madrid 2006, vol.~II,
-117--129.
-\bibitem{fie-ex} C.~Fierobe, \emph{Examples of projective billiards with open
-sets of periodic orbits}, Discrete Contin. Dyn. Syst. \textbf{44} (2024),
-3287--3301, \href{https://doi.org/10.3934/dcds.2024059}{doi:10.3934/dcds.2024059}.
 \bibitem{fie-tri} C.~Fierobe, \emph{On projective billiards with open subsets
 of triangular orbits}, Israel J. Math. \textbf{267} (2025), 501--548,
 \href{https://doi.org/10.1007/s11856-024-02712-z}{doi:10.1007/s11856-024-02712-z};
@@ -1609,11 +1585,21 @@ on caustics of Riemannian, pseudo-Euclidean and projective billiards in higher
 dimensions}, Math. Z. \textbf{312} (2026), Art. 67,
 \href{https://doi.org/10.1007/s00209-026-03939-3}{doi:10.1007/s00209-026-03939-3};
 \href{https://arxiv.org/abs/2306.06757}{arXiv:2306.06757}.
+\bibitem{bknz} V.~Blumen, K.~Y.~Kim, J.~Nance and V.~Zharnitsky,
+\emph{Three-period orbits in billiards on the surfaces of constant curvature},
+Int. Math. Res. Not. (2012), 5014--5024,
+\href{https://doi.org/10.1093/imrn/rnr228}{doi:10.1093/imrn/rnr228}.
+\bibitem{cb-icm} W.~Crawley-Boevey, \emph{Quiver algebras, weighted projective
+lines, and the Deligne--Simpson problem}, Proc. ICM Madrid 2006, vol.~II,
+117--129.
 \bibitem{heidari-honari} F.~Heidari and B.~Honari, \emph{The three harmonic
 homologies theorem}, Expo. Math. \textbf{42} (2024), 125544,
 \href{https://doi.org/10.1016/j.exmath.2024.125544}{doi:10.1016/j.exmath.2024.125544}.
-\bibitem{tab} S.~Tabachnikov, \emph{Introducing projective billiards},
-Ergodic Theory Dynam. Systems \textbf{17} (1997), 957--976,
-\href{https://doi.org/10.1017/S0143385797086239}{doi:10.1017/S0143385797086239}.
+\bibitem{gonzalez-planar} J.~Lucas~Gonz\'alez, \emph{Reflective projective
+billiards in the plane: odd periods, period five, and metric rigidity},
+arXiv preprint (2026), \href{https://arxiv.org/abs/2609.28817}{arXiv:2609.28817}.
+\bibitem{gonzalez-spectrum} J.~Lucas~Gonz\'alez, \emph{The period spectrum of
+reflective projective billiards: joins, suspensions, and metric obstructions},
+companion manuscript (2026).
 \end{thebibliography}
 \end{document}

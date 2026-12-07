@@ -25,7 +25,7 @@
 joins, suspensions, and metric obstructions}
 \author{Jorge Lucas Gonz\'alez\thanks{Email: jorge.lucas.glez@gmail.com}\\
 \small Independent researcher}
-\date{August 2026}
+\date{December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -53,7 +53,9 @@ Projective billiards were introduced by Tabachnikov \cite{tab}.  Such a billiard
 is \emph{$k$-reflective} when its billiard map has an open set of $k$-periodic
 points; Fierobe \cite{fie-ex} gave the first examples, of period three and of
 every even period at least four, and Problem~1 of the 2022 problem collection
-\cite{opb} asks which further periods occur.  This paper proves the required cyclic constructions and determines the whole
+\cite{opb} asks which further periods occur.  The odd periods and the
+low-dimensional atoms used below are settled in the companion papers
+\cite{gonzalez-planar,gonzalez-higher}.  The present paper determines the whole
 period spectrum.
 
 The basic closure condition for a polyhedral projective billiard is that the
@@ -69,7 +71,9 @@ a higher-dimensional polytope. These operations fill the entire period table.
 They also expose a sharper metric question, for which we prove a complete
 negative-monodromy ray and a sharp lower bound on positive monodromy.
 
-We recall the reflection model and openness criterion, and prove the cyclic atoms and all subsequent constructions here.
+The planar and low-dimensional atoms are proved in the companion papers
+\cite{gonzalez-planar,gonzalez-higher}. We recall the reflection model and openness
+criterion, and all subsequent constructions are proved independently.
 
 For higher-dimensional geometric context, Fierobe's analysis of caustics is
 complementary to the polyhedral constructions here \cite{fie-caustics}.
@@ -168,9 +172,7 @@ nearby data still exit through $F$.
 \end{proof}
 
 \begin{remark}
-Requiring instead that the intersection determinants with \emph{every} supporting
-hyperplane be nonzero fails: $\det=0$ is not an open condition, so such an argument has
-a gap. This is why the exit map is isolated.
+Requiring nonzero intersection determinants with every supporting hyperplane is unnecessarily restrictive: a strict trajectory may be parallel to facets it never reaches. Continuity only requires transversality at the actual exit facet, together with persistence of the strict inequalities for the other facets.
 \end{remark}
 
 \begin{theorem}[Openness criterion]\label{thm:open}
@@ -231,9 +233,9 @@ $A_i$ and centre $E_i$ is
 \]
 so it changes the sign of the $i$-th coordinate and fixes all the others.  Hence
 the homologies commute and
-\[
-             H_nH_{n-1}\cdots H_0=-I_V.                 \tag{1}
-\]
+\begin{equation}\label{eq:simplex-prod}
+             H_nH_{n-1}\cdots H_0=-I_V.
+\end{equation}
 
 It remains only to certify a strict itinerary.  Choose real numbers
 \[
@@ -262,7 +264,7 @@ crossing is transverse.  Consequently the folded ray has $A_i$ as its unique fir
 hit at every step; all admissibility conditions are strict.
 
 The half-circle ends at $(-1,0)$, and $f(-1,0)=-f(1,0)$.  Combining this with
-(1), folding returns the endpoint and the oriented tangent to their initial values
+\eqref{eq:simplex-prod}, folding returns the endpoint and the oriented tangent to their initial values
 with positive multiplier.  The openness criterion therefore supplies an open set
 of $(n+1)$-periodic trajectories.  Since all $n+1$ facets are distinct, the period
 is primitive.  Permuting the coordinates gives any desired facet ordering.
@@ -412,7 +414,17 @@ distinct from all old facets, proving primitivity.  Finally, the maps
 $H_i\oplus1$ contain an isomorphic copy of the old lifted group.
 \end{proof}
 
-
+\begin{remark}[An exact rank-one certificate]
+The first suspension step has been checked independently over $\mathbb Q$.
+Starting from the rational pentagon of \cite{gonzalez-planar}, take parameter
+cut $e=(1,1/2)$ and $h(a,b)=-9a+19b$.  Exact ray tracing gives the strict cycle
+\[
+                       1,2,3,4,0,\text{base},1,
+\]
+returns with multiplier $\kappa=1$, and verifies boundedness of the six-facet
+pyramid.  The script \texttt{verificadores/suspension\_rp3.py} exits with code
+zero only if all equalities and inequalities pass.
+\end{remark}
 
 \begin{proposition}[Join construction for positive monodromy]
 \label{prop:join-positive}
@@ -447,46 +459,44 @@ iterability assertion.
 
 \begin{lemma}[Every even central polygon has one full turn]
 \label{lem:even-cyclic-full-turn}
-Let $p\ge4$ be even. The centrally projective billiard on the regular $p$-gon
-has product $+I_3$, and its midpoint witness makes exactly one full turn on its
-developed vector plane.
+Let $p\ge4$ be even.  The centrally projective member $\lambda=0$ of
+the cyclic planar construction of \cite{gonzalez-planar} has product $+I_3$, and its midpoint witness makes exactly
+one full turn on its developed vector plane.
 \end{lemma}
 
 \begin{proof}
 Write $\alpha=\pi/p$, $v=\cos\alpha$, and
-$\phi_i=(2i+1)\alpha$. At the common-centre choice the reflections have the
-explicit form
+$\phi_i=(2i+1)\alpha$.  At $\lambda=0$ the common centre is
+$O=(0,0,1)$, and the reflections have the explicit form
 \begin{equation}\label{eq:even-central-H}
  H_i(x,y,z)=\left(x,y,-z+\frac2v
        (x\cos\phi_i+y\sin\phi_i)\right).
 \end{equation}
-The midpoint impacts are $M_i=(v\cos\phi_i,v\sin\phi_i,1)$. Let
-$G_i=H_{i-1}\cdots H_0$ and $X_i=G_i^{-1}M_i$. The first developed line is
-spanned by $X_0=M_0$ and $X_1=H_0M_1$, and direct substitution in
-\eqref{eq:even-central-H} puts both in
+In particular, every prefix preserves the $x$- and $y$-coordinates.  The midpoint
+impacts are
+\[
+                 M_i=(v\cos\phi_i,v\sin\phi_i,1).
+\]
+Let $G_i=H_{i-1}\cdots H_0$ and $X_i=G_i^{-1}M_i$.  The first developed line is
+spanned by $X_0=M_0$ and $X_1=H_0M_1$.
+Formula~\eqref{eq:even-central-H} shows directly that these two
+independent vectors lie in the plane
 \[
                          E=\{z=x/v^2\}.
 \]
-Every prefix preserves $x,y$, and substitution gives
+Every $X_i$ lies on the same developed line, and its first two coordinates equal
+those of $M_i$.  Hence
 \begin{equation}\label{eq:even-central-f}
  X_i=(v\cos\phi_i,v\sin\phi_i,\cos\phi_i/v)
-     =f(\cos\phi_i,\sin\phi_i),\qquad
- f(a,b)=(va,vb,a/v).
+     =f(\cos\phi_i,\sin\phi_i),
+ \qquad f(a,b)=(va,vb,a/v).
 \end{equation}
-Thus the oriented developed points run from angle $\alpha$ to
-$2\pi+\alpha$ in $p$ steps of size $2\alpha\in(0,\pi)$: exactly one full
-vector turn in $E$.
-
-For the product, put $a_i=(2/v)(\cos\phi_i,\sin\phi_i)$. Each $H_i$ has
-block form $\left(\begin{smallmatrix}I_2&0\\a_i^T&-1\end{smallmatrix}\right)$.
-Their product has diagonal blocks $I_2$ and $(-1)^p=1$; the remaining row is,
-up to overall sign, the alternating sum of the $a_i$. This sum vanishes because
-\[
- \sum_{i=0}^{p-1}(-1)^i e^{\mathrm i\phi_i}
- =e^{\mathrm i\alpha}\frac{1-(-e^{2\mathrm i\alpha})^p}
-                         {1+e^{2\mathrm i\alpha}}=0.
-\]
-Hence the product is $+I_3$.
+The oriented developed segments continue without reversal and
+$\phi_{i+1}-\phi_i=2\alpha\in(0,\pi)$.  During the $p$ steps,
+\eqref{eq:even-central-f} therefore runs
+from angle $\alpha$ to angle $2\pi+\alpha$: exactly one turn in the vector plane
+$E$, or degree two on $\mathbb P(E)$.  The product is $(-1)^pI=+I$ by
+the cyclic planar construction of \cite{gonzalez-planar}.
 \end{proof}
 
 \begin{lemma}[A rational positive atom of rank four]
@@ -728,68 +738,123 @@ atom's period by an arbitrary even amount gives every even $k\ge K(m)$.  Each
 join contains an infinite factor group, so its mirror group remains infinite.
 \end{proof}
 
+\begin{corollary}[Beyond the threshold in every dimension $n\ge5$]\label{cor:join-allhigh}
+For every $n\ge5$ there is a bounded convex projective billiard in $\mathbb R^n$
+with a primitive open family of $k$-periodic orbits for some $k\ge n+5$.
+More precisely:
+\begin{enumerate}
+\item there are rational examples $(n,k)=(5,10)$ and $(6,11)$;
+\item for all $a,b\ge0$ with $a+b\ge2$, there is an example
+\[
+       (n,k)=(3a+5b-1,\;5a+7b).
+\]
+\end{enumerate}
+\end{corollary}
 
+\begin{proof}
+Use $a$ copies of the rational $5$-reflective billiard in $\mathbb R^2$ from
+the rational pentagon of \cite{gonzalez-planar} and $b$ copies of the rational $7$-reflective billiard in
+$\mathbb R^4$ from the rational rank-five atom of \cite{gonzalez-higher}.  Both products are negative identity,
+and both witnesses traverse their developed projective lines once: for the first
+this is the exact length certificate in \cite{gonzalez-planar}, and for the second it is the exact
+short-branch estimate in its verifier.  Iterating Theorem~\ref{thm:join} gives
+vector dimension $3a+5b$ and period $5a+7b$, proving~(2).  In particular $a=2$
+gives $(5,10)$.
+
+The only dimension $n\ge5$ not covered by $n+1=3a+5b$ is $n=6$: every integer
+$N\ge8$ belongs to the numerical semigroup generated by $3$ and $5$, while $7$
+does not.  The missing case is the join of the planar factor with the certified
+$6$-reflective $D_4$ billiard in $\mathbb R^3$; its exact certificate is described
+below and gives $(6,11)$.  Finally, if $s=a+b\ge2$, then
+\[
+ k=(3a+5b)+2s=n+1+2s\ge n+5.
+\]
+\end{proof}
 
 \begin{lemma}[Every odd cyclic atom has one turn]
 \label{lem:odd-cyclic-one-turn}
-Let $p\ge3$ be odd and put $\alpha=\pi/p$, $u=\sin\alpha$,
-$v=\cos\alpha$, and $\phi_i=(2i+1)\alpha$. Define
-\[
- \lambda=v(2v+1),\qquad Q=\operatorname{diag}(1,1,\lambda v),
-\]
-\[
- O_i=(-\lambda\cos\phi_i,-\lambda\sin\phi_i,1)^T,\qquad
- L_i=(-\cos\phi_i,-\sin\phi_i,v),\qquad
- H_i=I-\frac{2O_iL_i}{\lambda+v}.
-\]
-Let $M_i=(v\cos\phi_i,v\sin\phi_i,1)^T$ be the midpoint impacts. The product
-of the $H_i$ is $-I_3$, and the midpoint witness unfolds from a lift $x$ to $-x$
-in exactly one turn.
+Let $p\ge3$ be odd.  In the cyclic planar construction of \cite{gonzalez-planar}, choose the spherical member
+$j=(p-1)/2$.  Its midpoint witness has product $-I_3$ and its developed orbit
+has length exactly $\pi$; equivalently, it traverses its developed projective
+line exactly once.
 \end{lemma}
 
 \begin{proof}
-The form $Q$ is positive definite and $QO_i=\lambda L_i^T$, so each $H_i$ is a
-$Q$-reflection. Let $R$ be rotation by $2\alpha$ in the first two coordinates.
-Then $H_i=R^iH_0R^{-i}$ and $M_i=R^iM_0$. With $W=H_0R^{-1}$, direct
-multiplication gives
+Write $\alpha=\pi/p$, $u=\sin\alpha$, $v=\cos\alpha$.  For this value of $j$,
+the formula of the cyclic planar construction of \cite{gonzalez-planar} simplifies to
 \[
- \operatorname{tr}W=\frac{\lambda+2v\cos(2\alpha)-v}{\lambda+v}=2v-1,
- \qquad \det W=-1.
+          \lambda=v(2v+1),\qquad
+          Q=\operatorname{diag}(1,1,\lambda v)>0.
 \]
-An orthogonal map of a positive three-dimensional space with determinant $-1$
-has an eigenvalue $-1$. If its other two eigenvalues were real, the trace would be
-$1$ or $-3$; here $0\le 2v-1<1$, so they are a conjugate pair. The trace then
-gives $\cos\theta=v=\cos\alpha$, hence the eigenvalues are
-$-1,e^{i\alpha},e^{-i\alpha}$. The telescoping product identity
+Let $M_i$ be the midpoint impacts, $H_i$ the successive reflections, and
+$G_i=H_{i-1}\cdots H_0$.  The developed impacts are
+$X_i=G_i^{-1}M_i$, so
 \[
- H_{p-1}\cdots H_0=R^{-1}W^pR
+ X_{i+1}=G_i^{-1}H_iM_{i+1}.
 \]
-therefore gives $H_{p-1}\cdots H_0=-I_3$. In particular, for
-$G_i=H_{i-1}\cdots H_0$ and $X_i=G_i^{-1}M_i$, one has $X_0=M_0$ and
-$X_p=-M_0$.
-
-Cyclic symmetry reduces the $Q$-angle of every developed segment to that between
-$M_0$ and $H_0M_1$. The point $M_0$ lies on the mirror $L_0$, so self-adjointness
-of $H_0$ gives
+All the displayed maps preserve $Q$, and cyclic symmetry reduces the angle of
+every developed segment to the $Q$-angle between $M_0$ and $H_0M_1$.  Since
+$M_0$ lies on the mirror of $H_0$, self-adjointness gives
 \[
- \langle M_0,H_0M_1\rangle_Q
- =\langle H_0M_0,M_1\rangle_Q
- =\langle M_0,M_1\rangle_Q.
+       \langle M_0,H_0M_1\rangle_Q
+       =\langle H_0M_0,M_1\rangle_Q
+       =\langle M_0,M_1\rangle_Q.
 \]
-Using $M_0=(v^2,uv,1)$ and $M_1=(v\cos3\alpha,v\sin3\alpha,1)$ yields
+In homogeneous coordinates
+\[
+ M_0=(v^2,uv,1),\qquad
+ M_1=(v\cos3\alpha,v\sin3\alpha,1).
+\]
+Consequently
 \[
  \|M_0\|_Q^2=2v^2(v+1),\qquad
- \langle M_0,M_1\rangle_Q=2v^3(v+1).
+ \langle M_0,M_1\rangle_Q=2v^3(v+1),
 \]
-Thus each developed arc has cosine $v=\cos\alpha$ and length $\alpha$. The
-original bounded polygon lies in an open affine hemisphere; unfolding by the
-$Q$-isometries keeps each segment in an open hemisphere, so these are the minor
-arcs. Their total length is $p\alpha=\pi$, the spherical distance between the
-antipodal endpoints $X_0$ and $X_p$. The path is therefore a minimizing
-semicircle and makes exactly one vector turn.
+and the cosine of each developed arc is $v=\cos\alpha$.  The original polygon lies
+in the open hemisphere of its bounded affine chart, and unfolding is a
+$Q$-isometry; hence each developed segment is the minor arc, of length $\alpha$.
+The $p$ arcs therefore have total length $p\alpha=\pi$.
 \end{proof}
 
+\begin{corollary}[A filled wedge of the period table]
+\label{cor:join-period-wedge}
+For every $n\ge2$ and every integer
+\[
+             0\le q\le\left\lfloor\frac{n+1}{3}\right\rfloor
+\]
+there is a bounded convex projective billiard in $\mathbb R^n$ with a primitive
+open family of period
+\begin{equation}\label{eq:period-wedge}
+                       k=n+1+2q.
+\end{equation}
+In particular, $k=n+3$ is attained in every dimension $n\ge2$, and $k=n+5$
+is attained in every dimension $n\ge5$.
+\end{corollary}
 
+\begin{proof}
+Put $m=n+1$.  The three certified one-turn atoms
+\[
+ \begin{array}{c|ccc}
+ \text{vector rank }d&3&4&5\\ \hline
+ \text{period}&5&6&7
+ \end{array}
+\]
+are respectively the rational pentagon of \cite{gonzalez-planar}, the rational $D_4$ atom of \cite{gonzalez-higher}, and
+the rational rank-five atom of \cite{gonzalez-higher}; each has period $d+2$ and product $-I_d$.  The
+opposite-vertex simplex of Theorem~\ref{thm:opposite-simplex} supplies, for every
+rank $s\ge3$, a one-turn factor of period $s$ and product $-I_s$.
+
+For $q=0$, use the rank-$m$ simplex.  Suppose $q\ge1$ and write
+$r=m-3q\ge0$.  If $r\le2q$, choose
+$\varepsilon_1,\ldots,\varepsilon_q\in\{0,1,2\}$ with
+$\sum_i\varepsilon_i=r$ and join atoms of ranks
+$3+\varepsilon_1,\ldots,3+\varepsilon_q$.  Their total rank is $m$ and their
+total period is $m+2q$.  If $r>2q$, then $r\ge3$; join $q$ rank-three atoms and
+one rank-$r$ simplex.  Again the total rank is $m$ and the total period is
+$m+2q$.  Iterated application of Theorem~\ref{thm:join} proves
+\eqref{eq:period-wedge}, including
+strictness and primitivity.
+\end{proof}
 
 \begin{corollary}[The full negative-monodromy ray]
 \label{cor:join-full-negative-ray}
@@ -817,7 +882,22 @@ determinant obstruction forces $k$ to be even; these are exactly the values in
 \eqref{eq:full-negative-ray}.
 \end{proof}
 
+\begin{corollary}[Infinite groups in every high dimension]\label{cor:join-infinite-all}
+For every $n\ge2$ and every
+$1\le q\le\lfloor(n+1)/3\rfloor$, the example of
+Corollary~\ref{cor:join-period-wedge} may be chosen with infinite mirror group.
+\end{corollary}
 
+\begin{proof}
+The rational planar atom of the rational pentagon of \cite{gonzalez-planar} has infinite mirror group.
+Join $q$ copies, obtaining vector rank $3q$, period $5q$, and excess $2q$.
+Since $3q\le n+1$, apply Proposition~\ref{prop:rank-one-suspension} exactly
+$n+1-3q$ times.  The final period is
+\[
+             5q+(n+1-3q)=n+1+2q,
+\]
+and every suspension preserves the embedded infinite group.
+\end{proof}
 
 \begin{remark}[Three independent exact certificates]
 The cases $(5,10)$, $(6,11)$ and $(9,14)$ have also been checked without appealing
@@ -866,9 +946,9 @@ genuine facets
 \]
 and give every facet the transversal pencil through the origin.  If $k$ is even,
 the canonical lifted product in facet order is $+I_{n+1}$ if and only if
-\[
-                         \sum_{i=0}^{k-1}(-1)^iN_i=0.       \tag{1}
-\]
+\begin{equation}\label{eq:central-alt}
+                         \sum_{i=0}^{k-1}(-1)^iN_i=0.
+\end{equation}
 If $k$ is odd the product is not scalar.  In particular, a bounded common-centre
 example with scalar product has $k\ge n+2$, and this bound is sharp whenever $k$
 is even.
@@ -877,17 +957,17 @@ is even.
 \begin{proof}
 Homogenise with a coordinate $z$, put $O=(0,1)\in\mathbb R^n\oplus\mathbb Rz$,
 and write $L_i=N_i-z^*$.  Since $L_iO=-1$, the harmonic homology is
-\[
+\begin{equation}\label{eq:central-H}
  H_i=I-\frac{2OL_i}{L_iO}
-    =\begin{pmatrix}I_n&0\\2N_i&-1\end{pmatrix}.           \tag{2}
-\]
-Multiplying (2) shows that an even product has diagonal blocks $I_n,1$ and
+    =\begin{pmatrix}I_n&0\\2N_i&-1\end{pmatrix}.
+\end{equation}
+Multiplying \eqref{eq:central-H} shows that an even product has diagonal blocks $I_n,1$ and
 lower-left block equal, up to an irrelevant overall sign, to twice the alternating
-sum in (1).  An odd product has diagonal blocks $I_n,-1$ and hence cannot be
+sum in \eqref{eq:central-alt}.  An odd product has diagonal blocks $I_n,-1$ and hence cannot be
 scalar.  This proves the criterion.
 
 For the bound, boundedness implies that the $N_i$ span $(\mathbb R^n)^*$ and that
-they have a linear dependence with all coefficients positive.  Relation (1) is
+they have a linear dependence with all coefficients positive.  Relation~\eqref{eq:central-alt} is
 independent of that positive dependence, since its coefficients have both signs.
 Thus the nullity of the $n\times k$ normal matrix is at least two, so
 $k-n\ge2$.  Sharpness follows from Theorem~\ref{thm:parity-lift} below.
@@ -904,11 +984,11 @@ is infinite.
 
 \begin{proof}
 Put $k=2r$ and consider the $(k-2)$-dimensional space
-\[
+\begin{equation}\label{eq:parity-S}
  S=\left\{s\in\mathbb R^k:
        \sum_{i\ \mathrm{even}}s_i=0,\quad
-       \sum_{i\ \mathrm{odd}}s_i=0\right\}.               \tag{3}
-\]
+       \sum_{i\ \mathrm{odd}}s_i=0\right\}.
+\end{equation}
 Let $v_i=(\cos(2\pi i/k),\sin(2\pi i/k))$ and define
 \[
  F:\mathbb R^2\longrightarrow S,\qquad F(q)_i=\langle v_i,q\rangle .
@@ -916,21 +996,21 @@ Let $v_i=(\cos(2\pi i/k),\sin(2\pi i/k))$ and define
 Indeed $F(q)$ lies in $S$: the even $v_i$ form a centred regular $r$-gon, and
 the odd ones are its rotation by $2\pi/k$, so both parity sums vanish.  The map is
 injective.  Since $2\le n\le k-2$, choose an $n$-plane
-\[
-                         F(\mathbb R^2)\subset W\subset S.  \tag{4}
-\]
+\begin{equation}\label{eq:parity-W}
+                         F(\mathbb R^2)\subset W\subset S.
+\end{equation}
 
 Let $N_i\in W^*$ be the restriction of the $i$-th coordinate functional and set
 \[
                          \Omega=\{w\in W:N_i(w)<1\ \forall i\}.
 \]
-The coordinate restrictions span $W^*$.  Moreover, (3) gives
-\[
+The coordinate restrictions span $W^*$.  Moreover, \eqref{eq:parity-S} gives
+\begin{equation}\label{eq:parity-sums}
              \sum_{i\ \mathrm{even}}N_i=0,
-             \qquad \sum_{i\ \mathrm{odd}}N_i=0.          \tag{5}
-\]
+             \qquad \sum_{i\ \mathrm{odd}}N_i=0.
+\end{equation}
 Thus $\sum_iN_i=0$ with all coefficients positive.  If $y$ were a recession
-direction, every $N_i(y)\le0$; summing and using (5) would force every value to
+direction, every $N_i(y)\le0$; summing and using \eqref{eq:parity-sums} would force every value to
 vanish, and the spanning property would give $y=0$.  Hence $\Omega$ is bounded.
 
 Every inequality is a genuine facet.  The point $F(v_i)$ satisfies
@@ -938,8 +1018,8 @@ Every inequality is a genuine facet.  The point $F(v_i)$ satisfies
  N_i(F(v_i))=1,
  \qquad N_j(F(v_i))=\langle v_j,v_i\rangle<1\quad(j\ne i),
 \]
-so it lies in the relative interior of facet $i$.  The first equation in (5)
-minus the second is exactly the alternating relation (1), and
+so it lies in the relative interior of facet $i$.  The first equation in \eqref{eq:parity-sums}
+minus the second is exactly the alternating relation \eqref{eq:central-alt}, and
 Proposition~\ref{prop:common-centre-product} gives product $+I_{n+1}$.
 
 The plane $F(\mathbb R^2)$ cuts $\Omega$ in
@@ -956,7 +1036,7 @@ polygon witness has positive return multiplier and exactly one full vector turn.
 The ambient openness criterion now gives a primitive open family, primitivity
 following from the $k$ distinct facets.
 
-Finally, by (2), for $i\ne j$
+Finally, by \eqref{eq:central-H}, for $i\ne j$
 \[
  H_jH_i=\begin{pmatrix}I_n&0\\2(N_j-N_i)&1\end{pmatrix}
 \]
@@ -983,11 +1063,11 @@ family of periodic trajectories.
 Under the stated convention, a bounded $n$-polytope has at least $n+1$ facets,
 so $k\ge n+1$ is necessary.  For every $n\ge2$, the negative-monodromy
 construction gives all periods
-\[
-                         k=n+1+2q,\qquad q\ge0.             \tag{6}
-\]
-If $n$ is even, (6) is every odd $k\ge n+1$, while
-Theorem~\ref{thm:parity-lift} gives every even $k\ge n+2$.  If $n$ is odd, (6)
+\begin{equation}\label{eq:table-neg-ray}
+                         k=n+1+2q,\qquad q\ge0.
+\end{equation}
+If $n$ is even, \eqref{eq:table-neg-ray} is every odd $k\ge n+1$, while
+Theorem~\ref{thm:parity-lift} gives every even $k\ge n+2$.  If $n$ is odd, \eqref{eq:table-neg-ray}
 is every even $k\ge n+1$, and the determinant parity theorem excludes odd $k$.
 \end{proof}
 
@@ -1016,11 +1096,11 @@ For an orthogonal map $w$, its moved space
 $\operatorname{Mov}(w)=\operatorname{im}(w-I)$ is
 $\operatorname{Fix}(w)^\perp$.  Multiplication by one reflection changes
 $d=\dim\operatorname{Mov}(w)$ by exactly one.  More precisely,
-\[
+\begin{equation}\label{eq:carter-step}
  d_i=d_{i-1}-1
  \quad\Longleftrightarrow\quad
- \alpha_i\in\operatorname{Mov}(w_{i-1}).               \tag{1}
-\]
+ \alpha_i\in\operatorname{Mov}(w_{i-1}).
+\end{equation}
 Indeed, if $\alpha_i\notin\operatorname{Mov}(w_{i-1})$ and
 $t_iw_{i-1}x=x$, then
 $(w_{i-1}-I)x$ is a multiple of $\alpha_i$ lying in the moved space, hence is
@@ -1029,22 +1109,22 @@ $\operatorname{Fix}(t_iw_{i-1})=\operatorname{Fix}(w_{i-1})\cap\alpha_i^\perp$
 and $d_i=d_{i-1}+1$.  If $\alpha_i$ belongs to the moved space, then
 $\operatorname{Fix}(w_{i-1})\subset\alpha_i^\perp$ is fixed by $t_iw_{i-1}$;
 the rank-one perturbation and the determinant parity force
-$d_i=d_{i-1}-1$.  This proves (1).
+$d_i=d_{i-1}-1$.  This proves \eqref{eq:carter-step}.
 
 Every preceding reflection fixes $S_{i-1}^\perp$, so
 $\operatorname{Mov}(w_{i-1})\subset S_{i-1}$.  Therefore a decreasing step in
-(1) does not enlarge the span of the roots; only an increasing step can enlarge
+\eqref{eq:carter-step} does not enlarge the span of the roots; only an increasing step can enlarge
 it, and then by at most one.  Since $w_0=w_k=I$, the integer path
 $d_0,d_1,\ldots,d_k$ starts and ends at zero with steps $\pm1$.  It has exactly
 $k/2$ increasing steps.  Consequently
-\[
-                  \dim S_k\le k/2.                     \tag{2}
-\]
+\begin{equation}\label{eq:root-span-bound}
+                  \dim S_k\le k/2.
+\end{equation}
 
 The facet covectors span $V^*$: otherwise their common kernel would contain a
 nonzero vector, and the homogeneous cone of the bounded polytope would contain a
 line.  Under the invariant inner product this is equivalent to
-$S_k=V$, so (2) gives $m\le k/2$.
+$S_k=V$, so \eqref{eq:root-span-bound} gives $m\le k/2$.
 
 Finally, a finite mirror group preserves a positive definite form obtained by
 averaging any inner product over the group.  Each facet homology is then an
@@ -1113,20 +1193,14 @@ monodromy constructions complete the non-metric period spectrum.  The metric
 part is complete in odd projective dimension, while the only unresolved branch
 is the one identified in the final table.  All finite-dimensional examples used
 in the constructions are accompanied by exact rational certificates.
-\newpage
 \section*{Reproducibility and computational disclosure}
 The general constructions are analytic. Supplementary exact-arithmetic scripts
 check the rational atoms and representative joins, suspensions and parity lifts.
-No floating-point result is used as a premise of a theorem. Research and manuscript development for all three papers used AI assistance from early
-July through late August 2026 (approximate). The models used were OpenAI's GPT-6 Astra,
-GPT-5.6 Sol, and GPT-5.6 Luna, and Anthropic's Fable 5 and Opus 5, accessed through
-ChatGPT Work, ChatGPT Codex, and Claude Code. No API was used. The assistance supported
-research, manuscript drafting, development and checking of verification scripts, and revision.
-Jorge Lucas Gonz\'alez reviewed the manuscripts and assumes full responsibility; no AI
-system is an author.
-\par\medskip
-\noindent\textbf{Competing interests:} The author declares none.
-\par\medskip
+No floating-point result is used as a premise of a theorem. Research and
+manuscript development used primarily AI assistance: OpenAI chat models Sol and
+Luna 5.6 and Anthropic Claude models Fable and Opus 5 supported literature,
+drafting, checks, code, and revision. Jorge Lucas Gonz\'alez reviewed the
+mathematics and assumes full responsibility; no AI system is an author.
 \begin{thebibliography}{99}
 \footnotesize
 \enlargethispage{2\baselineskip}
@@ -1146,5 +1220,11 @@ on caustics of Riemannian, pseudo-Euclidean and projective billiards in higher
 dimensions}, Math. Z. \textbf{312} (2026), Art. 67,
 \href{https://doi.org/10.1007/s00209-026-03939-3}{doi:10.1007/s00209-026-03939-3};
 \href{https://arxiv.org/abs/2306.06757}{arXiv:2306.06757}.
+\bibitem{gonzalez-planar} J.~Lucas~Gonz\'alez, \emph{Reflective projective
+billiards in the plane: odd periods, period five, and metric rigidity},
+arXiv preprint (2026), \href{https://arxiv.org/abs/2609.28817}{arXiv:2609.28817}.
+\bibitem{gonzalez-higher} J.~Lucas~Gonz\'alez, \emph{Reflective projective
+billiards in higher dimensions: monodromy, threshold phenomena, and explicit
+polytopes}, companion manuscript (2026).
 \end{thebibliography}
 \end{document}
